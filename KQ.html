@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E'nan Shim'ei - Portfolio & Project Green_Skies</title>
+    <style>
+        /* --- Reset & Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #06170b; /* Dark Green Canvas Background */
+            color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* --- Browser Frame Mockup --- */
+        .browser-mockup {
+            max-width: 1100px;
+            margin: 20px auto;
+            background-color: #0b2512; /* Deep Forest Green Website Background */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #143d1f;
+        }
+
+        .browser-chrome {
+            background-color: #041007;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #143d1f;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+            margin-right: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .dot.red { background-color: #ff5f56; }
+        .dot.yellow { background-color: #ffbd2e; }
+        .dot.green { background-color: #27c93f; }
+
+        .browser-address {
+            background-color: #0b2512;
+            color: #8da493;
+            font-size: 0.85rem;
+            padding: 6px 20px;
+            border-radius: 6px;
+            flex-grow: 1;
+            border: 1px solid #194723;
+            max-width: 600px;
+        }
+
+        /* --- Website Hero Banner --- */
+        .hero {
+            background: linear-gradient(135deg, #041007 0%, #0d361a 100%);
+            padding: 50px 40px;
+            text-align: center;
+            border-bottom: 4px solid #b39243; /* Aviation Gold Accent */
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #b39243;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero .tagline {
+            font-size: 1.05rem;
+            max-width: 750px;
+            margin: 0 auto;
+            color: #d1dfd5;
+            line-height: 1.6;
+        }
+
+        /* --- Main Portfolio Grid --- */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            padding: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+        }
+
+        /* --- Sidebar Styles --- */
+        .sidebar {
+            background-color: #041007;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #143d1f;
+            height: fit-content;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- Section Titles --- */
+        .section-title {
+            font-size: 1.1rem;
+            color: #b39243;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #1f5c2d;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .sidebar p {
+            font-size: 0.95rem;
+            color: #cedcd1;
+            margin-bottom: 10px;
+        }
+
+        .sidebar strong {
+            color: #ffffff;
+        }
+
+        /* --- Skill Badges --- */
+        .badge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .badge {
+            background-color: #144420;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid #236c35;
+        }
+
+        .badge.gold {
+            background-color: #b39243;
+            color: #041007;
+            border: 1px solid #d9b862;
+        }
+
+        /* --- Content Cards (CV Experience) --- */
+        .content-body {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .card {
+            background-color: #0d2e16;
+            border: 1px solid #194723;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .card-subtitle {
+            font-size: 1rem;
+            color: #b39243;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            font-size: 0.95rem;
+            color: #cedcd1;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* --- Book Section Layout --- */
+        .book-container {
+            border-top: 4px solid #b39243;
+            background-color: #041007;
+            padding: 50px 40px;
+        }
+
+        @media (max-width: 768px) {
+            .book-container {
+                padding: 30px 20px;
+            }
+        }
+
+        .book-header {
+            background: linear-gradient(90deg, #123e1e, #041007);
+            border-left: 5px solid #b39243;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .book-header h2 {
+            font-size: 1.8rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .book-header .meta {
+            font-size: 1rem;
+            color: #b39243;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .chapter-box {
+            margin-bottom: 35px;
+            background-color: #0b2512;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #143d1f;
+        }
+
+        .chapter-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #b39243;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chapter-text {
+            font-size: 0.95rem;
+            color: #cedcd1;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* --- Budget Table UI --- */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+            border-radius: 6px;
+            border: 1px solid #194723;
+        }
+
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 500px;
+        }
+
+        .budget-table th, .budget-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #194723;
+        }
+
+        .budget-table th {
+            background-color: #041007;
+            color: #b39243;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .budget-table tr:nth-child(even) {
+            background-color: #0d2e16;
+        }
+
+        .budget-table tr:hover {
+            background-color: #123e1e;
+        }
+
+        .author-sign-off {
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 2px solid #1f5c2d;
+            text-align: right;
+            font-size: 1.05rem;
+            color: #b39243;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        /* --- Live Site Footer --- */
+        .site-footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5c7e65;
+            padding: 25px;
+            border-top: 1px solid #143d1f;
+            background-color: #041007;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Live Monitor Browser Screen Wrap -->
+    <div class="browser-mockup">
+        
+        <!-- Live Address Bar Emulator Top Pane -->
+        <div class="browser-chrome">
+            <div class="browser-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="browser-address">https://enanshimel.dev/aerospace-kq-portfolio</div>
+        </div>
+
+        <!-- Dynamic Strategic Portfolio Header Hero -->
+        <header class="hero">
+            <h1>E'NAN SHIM'EI</h1>
+            <div class="subtitle">Future Aerospace Engineer & Pilot | Proposed Kenya Airways Intern</div>
+            <p class="tagline">
+                A highly motivated 12-year-old International Baccalaureate (IB) Grade 7 student combining a lifetime passion for aviation engineering with practical software development, official KCAA drone pilot operations, and elite leadership records.
+            </p>
+        </header>
+
+        <!-- Portfolio Structural Split Columns Layer -->
+        <div class="grid">
+            
+            <!-- Left Data Core Panel -->
+            <aside class="sidebar">
+                
+                <div class="sidebar-section">
+                    <h2 class="section-title">Core Information</h2>
+                    <p><strong>Age:</strong> 12 Years Old</p>
+                    <p><strong>Education:</strong> IB Curriculum — Grade 7</p>
+                    <p><strong>Aspiration:</strong> Embry-Riddle Aeronautical University</p>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2 class="section-title">Aviation Benchmarks</h2>
+                    <p style="font-weight: 700; color: #ffffff; margin-bottom: 2px;">Cessna Flight Deck Ops</p>
+                    <p style="font-size: 0.85rem; color: #b39243; font-weight: 600;">Age 9 | 1 Hour Flight Logged</p>
+                    <p style="font-size: 0.85rem; margin-bottom: 12px;">Entrusted by flight instructor to take full independent control of aircraft mechanics for 12 continuous minutes.</p>
+
+                    <p style="font-weight: 700; color: #ffffff; margin-bottom: 2px;">Certified Drone Pilot</p>
+                    <p style="font-size: 0.85rem; color: #b39243; font-weight: 600;">Age 10 | Licensed by KCAA</p>
+                    <p style="font-size: 0.85rem;">One of the youngest officially certified remote aircraft drone operators registered under Kenya Civil Aviation Authority rules.</p>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2 class="section-title">Technical Capabilities</h2>
+                    <div class="badge-grid">
+                        <span class="badge gold">KCAA Drone License</span>
+                        <span class="badge gold">Flight Control</span>
+                        <span class="badge">Drone Mapping</span>
+                        <span class="badge">HTML5 / CSS3</span>
+                        <span class="badge">Git / GitHub</span>
+                        <span class="badge">DJI Systems</span>
+                        <span class="badge">Aerospace Layouts</span>
+                        <span class="badge">Swarm Logic</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2 class="section-title">Athletic Profile</h2>
+                    <p><strong>Competitive Swimming Champion:</strong></p>
+                    <p style="font-size: 0.85rem;">Awarded <em>Best Boy</em> in the 11-12 Years Age Category. Highlights intense stamina, speed mechanics, and long-range focus metrics.</p>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2 class="section-title">Global Experience</h2>
+                    <p style="font-size: 0.85rem; line-height: 1.5;">
+                        Extensive strategic international travel across North America (Los Angeles, San Diego, Santa Barbara, Malibu, Reseda, Las Vegas, Utah, Arizona), Asia (Bangkok), Middle East (Dubai), and Continental Africa (Cape Town, Zanzibar).
+                    </p>
+                </div>
+
+            </aside>
+
+            <!-- Right Functional Experience Panel -->
+            <main class="content-body">
+                
+                <h2 class="section-title" style="margin-bottom: 0;">Industrial Tech Experience</h2>
+
+                <div class="card">
+                    <div class="card-title">Drone Mapping & Media Operator</div>
+                    <div class="card-subtitle">Boreka Group — 2026 Portfolio Portfolio Track</div>
+                    <ul>
+                        <li>Conducted tactical precision aerial drone mapping utilizing a DJI Mini drone for the NCBA Forest environmental project.</li>
+                        <li>Deployed and managed advanced high-altitude aerial media arrays for the high-profile World Environment Day 2026 corporate event held at Kamwaki.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Junior Frontend Developer & Designer</div>
+                    <div class="card-subtitle">Boreka Group — Active Track</div>
+                    <ul>
+                        <li>Actively styles, codes, and maintains dynamic responsive user interfaces and websites utilizing clean HTML and CSS standards.</li>
+                        <li>Manages remote file pipelines, system deployments, software version control systems, and central code repositories via GitHub.</li>
+                    </ul>
+                </div>
+
+                <h2 class="section-title" style="margin-bottom: 0; margin-top: 10px;">Academic Standings</h2>
+
+                <div class="card">
+                    <div class="card-title">International Baccalaureate Discipline Profile</div>
+                    <div class="card-subtitle">Leadership & Community Merit Standings</div>
+                    <ul>
+                        <li>Awarded <strong>over 30 Merits for Outstanding Good Behavior</strong>.</li>
+                        <li>Recognized by institutional boards for exceptional cooperative discipline, positive community teamwork, and outstanding school leadership metrics.</li>
+                    </ul>
+                </div>
+
+            </main>
+
+        </div>
+
+        <!-- Master Proposal Document Stream Wrap (Book Content) -->
+        <section class="book-container">
+            
+            <div class="book-header">
+                <h2>PROJECT GREEN_SKIES: MASTER PROPOSAL PACKET</h2>
+                <div class="meta">A 16-Year Strategic Fleet Initiative for Autonomous Reforestation and Multi-Role Light Utility Aviation</div>
+            </div>
+
+            <!-- Chapter 1 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapter 1: Strategic Environmental Context & Project Objectives</div>
+                <div class="chapter-text">
+                    Deforestation across Kenya's critical water towers and semi-arid regions presents severe ecological and economic threats, including soil degradation, river depletion, and habitat loss. Recognizing these challenges, Boreka has established comprehensive national environmental mandates to restore lost forest cover. Traditional, manual hand-planting methods are fundamentally limited by geographical constraints, slow deployment rates, and high long-term labor costs when scaling to millions of trees. To bridge these operational gaps, EcoAir Aerospace Technologies Ltd. has engineered a technology-driven solution: Project GreenSkies. Backed by a fixed 16-year commercial contract valued at KES 5,000,000,000, this initiative replaces manual field sowing with a fleet of 100 highly specialized, 100% electric, solar-augmented utility aircraft. By utilizing precision aerial seedling-pod dispersal, the project introduces an industrial-scale, automated reforestation mechanism capable of rehabilitating remote and topographically challenging ecosystems across the country.
+                </div>
+            </div>
+
+            <!-- Chapter 2 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapter 2: Technical Overview of the EcoAir M-450 "Kipanga"</div>
+                <div class="chapter-text">
+                    The primary aviation platform for this contract is the EcoAir M-450 "Kipanga." Engineered out of high-grade aerospace carbon-fiber composites, the M-450 maximizes structural rigidity while minimizing empty weight, allowing for high aerodynamic efficiency. The aircraft relies entirely on an eco-friendly, zero-emission propulsion system driven by high-draw electric motors, eliminating reliance on traditional aviation fossil fuels. Key technical systems integrated into the M-450 airframe include: Solar-Augmented Power Matrix featuring ultra-thin, flexible, space-grade solar cells integrated seamlessly into the upper wing skins; High-Torque Electric Propulsion designed to drastically reduce acoustic disruption over sensitive ecosystems; Carbon-Fiber Composite Hulls fabricated from advanced layers cured in high-pressure ovens for elite strength-to-weight performance.
+                </div>
+            </div>
+
+            <!-- Chapter 3 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapter 3: Modular Cabin Engineering & Mission Configurations</div>
+                <div class="chapter-text">
+                    The interior cabin architecture of the M-450 features heavy-duty structural floor tracks. This design allows technicians to slide out and swap completely independent operational modules, transforming a single airframe into three distinct configurations in under 30 minutes: The Seeder Module (Primary Reforestation) utilizing an automated mechanical seedling dispersal chute cut into the belly; The Envoy Module (Passenger Transport) configured with four crash-tested aviation seats for Boreka executive flights; The Express Module (Air Drop Cargo) supporting 60 kg of cargo bags via a gravity-assisted underbelly launch hatch.
+                </div>
+            </div>
+
+            <!-- Chapter 4 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapter 4: Fleet Aerodynamics, Cruise Speeds, and Altitudes</div>
+                <div class="chapter-text">
+                    To balance the payload requirements of heavy passenger transit and high-precision seed distribution, the manufacturing facility builds the M-450 fleet across two distinct aerodynamic profiles: The Standard M-450 Seeder (80 Units) featuring a compact 26-to-28-foot wingspan for mountain maneuvers, and the M-450 "Max" Utility Variant (20 Units) built with a 32-foot wingspan for long-range multi-role operations. The fleet utilizes an efficient 110 mph operational cruise speed (with a 130 mph dash override capacity) and executes missions strictly within a fixed altitude window of 7,000 to 9,000 feet to track safely below Nairobi's primary commercial airline sectors.
+                </div>
+            </div>
+
+            <!-- Chapter 5 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapter 5: Ballistic Emergency Parachute Integration</div>
+                <div class="chapter-text">
+                    To safeguard capital equipment, human life, and Boreka's multi-billion shilling investment, every unit in the fleet features a built-in whole-aircraft ballistic rescue parachute system (BRS). This pyrotechnic safety module is anchored directly into the structural hardpoints of the center fuselage frame. In the event of emergency, a solid-fuel rocket propellant fires through the upper fuselage skin within milliseconds, deploying a massive canopy to guide the entire aircraft, payload, and occupants safely to the ground. This extensive safety profile fast-tracks KCAA airworthiness certification and lowers corporate insurance premiums.
+                </div>
+            </div>
+
+            <!-- Chapter 6 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapter 6: De-Congestion Airspace Strategy</div>
+                <div class="chapter-text">
+                    Operating a massive 100-unit fleet at 110 mph requires strategic separation from high-traffic aviation hubs. Nairobi's regional airspace, managed heavily by Jomo Kenyatta International Airport (JKIA) and Wilson Airport, experiences severe commercial congestion. To eliminate this operational friction, EcoAir Aerospace has adopted a de-centralized airspace strategy. By establishing our own private airfield networks entirely outside of Nairobi's terminal control areas—specifically in Mombasa and Kitui—our pilots have access to clear, uncongested skies. This ensures maximum operational uptime and absolute launching velocity.
+                </div>
+            </div>
+
+            <!-- Chapter 7 & 8 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapters 7 & 8: Production Lines & Strategic Asset Footprints</div>
+                <div class="chapter-text">
+                    <strong>Mombasa Global Logistics Headquarters (25 Acres):</strong> Comprises 12 acres of paved heavy runways, an 8-acre aircraft parking apron supporting simultaneous high-density power charging for up to 40 fleet units, an 8-acre Corporate Command Complex, and a 1-acre Automated Payload Storage Depot.<br><br>
+                    <strong>Kitui Thermal Manufacturing & Flight Hub (15 Acres):</strong> Houses an 8-acre all-weather night illuminated strip, a 4-acre staging matrix, and a 6-acre advanced hangar structure. Kitui's consistently elevated ambient temperatures serve as a natural environmental testing chamber to verify that all electronic wiring, batteries, and thermal cooling matrices operate optimally under extreme stress.
+                </div>
+            </div>
+
+            <!-- Chapter 9 & 10 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapters 9 & 10: Human Capital Assets & Flight Deck Software Engineering</div>
+                <div class="chapter-text">
+                    The enterprise layout coordinates a highly specialized division of 76 technical and operations personnel split into Team A (Mombasa Logistics HQ - 48 personnel) and Team B (Kitui Manufacturing Hub - 28 personnel). Our 12 avionics software coders develop proprietary flight tracking and avionics suites enabling <strong>Autonomous Swarm Command</strong> (managing multiple aircraft via a single ground telemetric stream) and <strong>Geo-Fenced Aerial Dispersal</strong> (automatically mapping and firing payload release valves over live GPS forestry target zones).
+                </div>
+            </div>
+
+            <!-- Chapter 11, 12, 13 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapters 11, 12 & 13: Technical Sustainability Communities & Manufacturing Plants</div>
+                <div class="chapter-text">
+                    To eliminate operational pilot burnout, the infrastructure constructs two off-grid housing sectors: Kitui "Kipanga" Village (12 Acres) and Mombasa "Coastline" Village (18 Acres). Running on solar micro-grids and independent deep borehole purification plants, they remain 100% independent of public utility networks. Inside the Mombasa Depot, an automated plant encapsulates native tree seeds inside a charcoal dust and organic soil composite matrix pellet, creating a protective sponge shell that prevents dehydration and prompts rapid seedling germination.
+                </div>
+            </div>
+
+            <!-- Chapter 14 & 15 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapters 14 & 15: The 16-Year Fleet Rollout & Lifecycle Airworthiness Upkeep</div>
+                <div class="chapter-text">
+                    The industrial rollout delivery track manufactures exactly 1 completed carbon-fiber airframe every 2 months over a 16-year timeline. Operations scale steadily: Year 1 deploys 6 certified units; Year 5 reaches 30 active units targeting major ecosystems like the Mau Forest Complex; Year 16 sees the 100th M-450 roll out to finalize complete national canopy tracking. Continuous airworthiness is maintained via a ring-fenced fund covering diagnostic battery cell swappings, 5-year pyrotechnic BRS re-packings, and monthly dynamic propeller pitch calibrations.
+                </div>
+            </div>
+
+            <!-- Chapter 16, 17, 18 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapters 16, 17 & 18: Corporate Risk Management Shields & Executive Support</div>
+                <div class="chapter-text">
+                    The enterprise contract guards operations against global supply shifting through a dedicated Escalation and Inflation Fund and an independent, interest-bearing <strong>Sovereign Capital Cash Reserve</strong>. This emergency shield maintains operational cash flow and covers all worker salaries if invoice distributions experience administrative delays. At the apex, the Office of the Executive Director coordinates directly with governance boards, supported by an elite 9-person administrative advisory council.
+                </div>
+            </div>
+
+            <!-- Chapter 19 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapter 19: Comprehensive Financial Master Allocation</div>
+                <div class="chapter-text">
+                    The total fixed contract worth of KES 5,000,000,000 is distributed with high transparency across the following financial accounts:
+                    
+                    <div class="table-responsive">
+                        <table class="budget-table">
+                            <thead>
+                                <tr>
+                                    <th>Program Allocation Channel</th>
+                                    <th>Venture Asset Value (KES)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Kitui Manufacturing Hub Construction (Runway, Hangars, Curing Ovens)</td><td>910,000,000</td></tr>
+                                <tr><td>M-450 Fleet Material Sourcing (100 Composite Carbon Airframes)</td><td>650,000,000</td></tr>
+                                <tr><td>Pilot Residential & Recreational Villages (Housing, Gyms, Eco-Pools)</td><td>615,000,000</td></tr>
+                                <tr><td>The Sovereign Cash Reserve (Emergency Asset Shield)</td><td>550,000,000</td></tr>
+                                <tr><td>Mombasa Logistics HQ Infrastructure (Heavy Strip Runway, Terminals)</td><td>520,000,000</td></tr>
+                                <tr><td>Automated Seed-Ball Production Plant (Charcoal Factory Systems)</td><td>390,000,000</td></tr>
+                                <tr><td>Flight Operations & 16-Year Pilot Technical Staffing Pool</td><td>260,000,000</td></tr>
+                                <tr><td>16-Year Scheduled Lifecycle Fleet Maintenance & Part Overhauls</td><td>260,000,000</td></tr>
+                                <tr><td>Staff Salary Escalation & Supply-Chain Material Inflation Shield</td><td>215,000,000</td></tr>
+                                <tr><td>Founder's Personal Executive Payout Pool (Fixed Director Salary Tracker)</td><td>210,000,000</td></tr>
+                                <tr><td>Avionics Software Coding Teams (Swarm Automation & Target Arrays)</td><td>130,000,000</td></tr>
+                                <tr><td>Green Village Off-Grid Solar Grids & Multi-Stage Borehole Purification</td><td>130,000,000</td></tr>
+                                <tr><td>Regional Corporate Office Blocks (Furnishings & Flight Desk Screens)</td><td>130,000,000</td></tr>
+                                <tr><td>Director's Personal Staff Advisory Council & Specialist Admin Payroll</td><td>30,000,000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter 20 -->
+            <div class="chapter-box">
+                <div class="chapter-title">Chapter 20: Project Legacy & Strategic Vision</div>
+                <div class="chapter-text">
+                    Project GreenSkies represents a paradigm shift in environmental infrastructure, combining clean technology, automated manufacturing, and modern aviation design. By deploying the EcoAir M-450 "Kipanga" fleet within a secure, fully capitalized framework, EcoAir Aerospace and Boreka establish a sustainable blueprint for continental environmental restoration. Over the 16-year lifecycle, millions of high-durability seed pellet modules will root, grow, and restore vital water tables across depleted forest zones to secure Kenya's ecological and economic future. We are fully prepared to pave the runways, install the assembly lines, and launch the M-450 fleet.
+                </div>
+
+                <div class="author-sign-off">
+                    Designed and Innovated by:<br>
+                    E’nan Shim’ei, Grade 7 (Age 12)<br>
+                    <span style="font-size: 0.9rem; color: #cedcd1; font-weight: normal; font-style: italic;">Founder & Executive Director, EcoAir Aerospace Technologies Ltd.</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Live Website Footer Frame -->
+        <footer class="site-footer">
+            <p>© 2026 | Portfolio Platform Specially Configured for Application to Kenya Airways (KQ)</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
